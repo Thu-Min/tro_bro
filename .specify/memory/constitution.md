@@ -1,50 +1,46 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Tro Bro Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Safety-First Education
+- The product provides educational coaching, not financial advice or trade automation.
+- Every analysis must include explicit risk language and clear "user decides execution" wording.
+- Direct broker integrations and auto-order placement are prohibited.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Rule-Based Core Before AI Narrative
+- MA9/MA21 logic is the primary decision engine.
+- Model output may explain outcomes but cannot override deterministic MA rules.
+- If visual confidence is low, the system must output "No Trade / Need Clear Chart" instead of forcing a setup.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Local-Only Privacy
+- Screenshot analysis must run only through local Ollama models.
+- No cloud model calls are allowed for chart images by default.
+- Persist only the minimum metadata required for user history.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Explainability and Auditability
+- Each recommendation must include trend bias, setup type, invalidation idea, and confidence.
+- Output must identify which MA rules were triggered.
+- A structured JSON trace must be retained for each analysis to support review and debugging.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Testability and Reproducibility
+- The MA rule engine must have unit tests with deterministic expected outputs.
+- Vision-plus-rule integration must use fixture-based tests with sample screenshots.
+- Prompt templates must be versioned, and template changes require regression checks.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Product Constraints
+- Target users are new BTC scalpers.
+- Target platform is a responsive web app optimized for desktop usage.
+- p95 analysis response time must be under 4 seconds on a typical local development machine with Ollama running.
+- Accessibility baseline includes a keyboard-friendly upload flow and clear visual contrast.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Workflow and Quality Gates
+- No implementation work may begin without spec, plan, and tasks artifacts.
+- Pull requests must include tests for any changed trading logic.
+- Any MA rule changes must update both documentation and fixtures.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- Constitution changes must follow semantic versioning.
+- Any principle amendment requires explicit rationale in amendment notes.
+- This constitution is authoritative for product and engineering decisions in this repository.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-24 | **Last Amended**: 2026-02-24

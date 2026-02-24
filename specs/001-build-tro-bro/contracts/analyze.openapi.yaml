@@ -1,0 +1,158 @@
+openapi: 3.1.0
+info:
+  title: Tro Bro Local Analysis API
+  version: 1.0.0
+  description: Local-first API for BTC chart coaching analysis and history.
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/analyze:
+    post:
+      summary: Analyze an uploaded BTC chart screenshot
+      operationId: analyzeChart
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - screenshot
+                - timeframe
+              properties:
+                screenshot:
+                  type: string
+                  format: binary
+                timeframe:
+                  type: string
+                  enum: [1m, 5m, 15m]
+      responses:
+        "200":
+          description: Analysis completed (including NO_TRADE outcomes)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeResponse"
+        "400":
+          description: Invalid request payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Unprocessable image payload (invalid/non-image format)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "503":
+          description: Ollama model runtime unavailable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /api/history:
+    get:
+      summary: List recent local analysis sessions
+      operationId: listHistory
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: Local session history
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/HistoryItem"
+components:
+  schemas:
+    AnalyzeResponse:
+      type: object
+      required:
+        - bias
+        - confidence
+        - ruleTriggers
+        - setupSummary
+        - riskNote
+        - invalidation
+        - warnings
+      properties:
+        bias:
+          type: string
+          enum: [LONG, SHORT, NO_TRADE]
+        confidence:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Directional entries are allowed only when confidence >= 75.
+        ruleTriggers:
+          type: array
+          items:
+            type: string
+        setupSummary:
+          type: string
+        riskNote:
+          type: string
+        invalidation:
+          type: string
+        warnings:
+          type: array
+          items:
+            type: string
+    HistoryItem:
+      type: object
+      required:
+        - id
+        - createdAt
+        - bias
+        - confidence
+        - setupSummary
+        - warnings
+      properties:
+        id:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        bias:
+          type: string
+          enum: [LONG, SHORT, NO_TRADE]
+        confidence:
+          type: integer
+          minimum: 0
+          maximum: 100
+        setupSummary:
+          type: string
+        warnings:
+          type: array
+          items:
+            type: string
+    ErrorResponse:
+      type: object
+      required: [errorCode, message]
+      properties:
+        errorCode:
+          type: string
+          enum:
+            - INVALID_REQUEST
+            - INVALID_IMAGE
+            - MODEL_UNAVAILABLE
+            - VALIDATION_FAILED
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            type: string
