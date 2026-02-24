@@ -95,7 +95,7 @@ tests/
 
 ### Phase 0: Research
 
-- Finalize local model strategy (`deepseek-r1` default, fallback `qwen2.5vl:7b`).
+- Finalize local model strategy (`qwen2.5vl:7b` default, fallback `llava:7b`).
 - Define deterministic MA9/MA21 decision rules and no-trade guardrails.
 - Lock failure handling for model unavailable, unreadable image, and low confidence.
 

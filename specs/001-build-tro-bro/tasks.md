@@ -12,11 +12,11 @@
 
 **Purpose**: Create the base Next.js + TypeScript + Tailwind + test toolchain.
 
-- [ ] T001 [Shared] Initialize Next.js App Router project files in `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `tailwind.config.ts`.
-- [ ] T002 [P] [Shared] Create app shell files in `app/layout.tsx`, `app/page.tsx`, `app/globals.css`.
-- [ ] T003 [P] [Shared] Add environment template and loader in `.env.example` and `lib/config.ts` (Zod-validated `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_FALLBACK_MODEL`, `DATABASE_URL`).
-- [ ] T004 [P] [Shared] Configure testing stack in `vitest.config.ts`, `playwright.config.ts`, `tests/setup.ts`, and `package.json` scripts.
-- [ ] T005 [Shared] Add base directory scaffolding for planned modules: `components/`, `lib/analysis/`, `lib/ollama/`, `lib/db/`, `lib/schemas/`, `lib/observability/`, `app/api/`.
+- [X] T001 [Shared] Initialize Next.js App Router project files in `package.json`, `tsconfig.json`, `next.config.ts`, `postcss.config.mjs`, `tailwind.config.ts`.
+- [X] T002 [P] [Shared] Create app shell files in `app/layout.tsx`, `app/page.tsx`, `app/globals.css`.
+- [X] T003 [P] [Shared] Add environment template and loader in `.env.example` and `lib/config.ts` (Zod-validated `OLLAMA_URL`, `OLLAMA_MODEL`, `OLLAMA_FALLBACK_MODEL`, `DATABASE_URL`).
+- [X] T004 [P] [Shared] Configure testing stack in `vitest.config.ts`, `playwright.config.ts`, `tests/setup.ts`, and `package.json` scripts.
+- [X] T005 [Shared] Add base directory scaffolding for planned modules: `components/`, `lib/analysis/`, `lib/ollama/`, `lib/db/`, `lib/schemas/`, `lib/observability/`, `app/api/`.
 
 ---
 
@@ -26,14 +26,14 @@
 
 **CRITICAL**: Complete this phase before starting user-story implementation.
 
-- [ ] T006 [Shared] Implement domain types and enums in `lib/schemas/domain.ts` (`Bias`, timeframe, warning/error codes).
-- [ ] T007 [Shared] Implement request/response Zod schemas in `lib/schemas/api.ts` matching `contracts/analyze.openapi.yaml`.
-- [ ] T008 [P] [Shared] Implement SQLite connection and bootstrap in `lib/db/sqlite.ts`.
-- [ ] T009 [P] [Shared] Implement DB schema creation/migration helper in `lib/db/migrations.ts` for `analysis_requests`, `analysis_results`, `rule_traces`.
-- [ ] T010 [Shared] Implement history repository base methods in `lib/db/history-repo.ts` (insert analysis, list history, retention cleanup hook).
-- [ ] T011 [P] [Shared] Implement structured logging helpers in `lib/observability/logger.ts`.
-- [ ] T012 [Shared] Implement API error mapping utilities in `lib/api/errors.ts` for `INVALID_REQUEST`, `INVALID_IMAGE`, `MODEL_UNAVAILABLE`, `VALIDATION_FAILED`.
-- [ ] T013 [Shared] Wire app startup DB migration + retention cleanup in `lib/bootstrap.ts` and call from `app/layout.tsx` server-side path.
+- [X] T006 [Shared] Implement domain types and enums in `lib/schemas/domain.ts` (`Bias`, timeframe, warning/error codes).
+- [X] T007 [Shared] Implement request/response Zod schemas in `lib/schemas/api.ts` matching `contracts/analyze.openapi.yaml`.
+- [X] T008 [P] [Shared] Implement SQLite connection and bootstrap in `lib/db/sqlite.ts`.
+- [X] T009 [P] [Shared] Implement DB schema creation/migration helper in `lib/db/migrations.ts` for `analysis_requests`, `analysis_results`, `rule_traces`.
+- [X] T010 [Shared] Implement history repository base methods in `lib/db/history-repo.ts` (insert analysis, list history, retention cleanup hook).
+- [X] T011 [P] [Shared] Implement structured logging helpers in `lib/observability/logger.ts`.
+- [X] T012 [Shared] Implement API error mapping utilities in `lib/api/errors.ts` for `INVALID_REQUEST`, `INVALID_IMAGE`, `MODEL_UNAVAILABLE`, `VALIDATION_FAILED`.
+- [X] T013 [Shared] Wire app startup DB migration + retention cleanup in `lib/bootstrap.ts` and call from `app/layout.tsx` server-side path.
 
 **Checkpoint**: Foundation is ready for story development.
 
@@ -47,23 +47,23 @@
 
 ### Tests for User Story 1 (write first, must fail before implementation)
 
-- [ ] T014 [P] [US1] Add MA rule-engine unit fixtures in `tests/unit/fixtures/ma-rules/*.json` for bullish, bearish, crossover, and overlap cases.
-- [ ] T015 [US1] Implement unit tests for deterministic MA decisioning in `tests/unit/ma-rules.test.ts`.
-- [ ] T016 [P] [US1] Implement API contract test for `POST /api/analyze` response schema in `tests/integration/analyze-contract.test.ts`.
-- [ ] T017 [P] [US1] Implement integration test with Ollama stub for valid directional analysis in `tests/integration/analyze-route.test.ts`.
-- [ ] T018 [P] [US1] Implement UI test for upload -> result rendering in `tests/ui/upload-result.test.tsx`.
+- [X] T014 [P] [US1] Add MA rule-engine unit fixtures in `tests/unit/fixtures/ma-rules/*.json` for bullish, bearish, crossover, and overlap cases.
+- [X] T015 [US1] Implement unit tests for deterministic MA decisioning in `tests/unit/ma-rules.test.ts`.
+- [X] T016 [P] [US1] Implement API contract test for `POST /api/analyze` response schema in `tests/integration/analyze-contract.test.ts`.
+- [X] T017 [P] [US1] Implement integration test with Ollama stub for valid directional analysis in `tests/integration/analyze-route.test.ts`.
+- [X] T018 [P] [US1] Implement UI test for upload -> result rendering in `tests/ui/upload-result.test.tsx`.
 
 ### Implementation for User Story 1
 
-- [ ] T019 [P] [US1] Implement screenshot upload and timeframe selector component in `components/upload-form.tsx`.
-- [ ] T020 [P] [US1] Implement result presentation component in `components/analysis-result-card.tsx`.
-- [ ] T021 [US1] Implement Ollama client wrapper in `lib/ollama/client.ts` for local model calls with configurable model fallback.
-- [ ] T022 [US1] Implement model prompt/template and response extraction in `lib/ollama/prompts.ts` and `lib/analysis/interpreter.ts`.
-- [ ] T023 [US1] Implement deterministic MA rule engine in `lib/analysis/ma-rules.ts` (authoritative bias logic).
-- [ ] T024 [US1] Implement analysis trace builder in `lib/analysis/trace.ts`.
-- [ ] T025 [US1] Implement orchestration pipeline in `lib/analysis/pipeline.ts` (interpreter -> rules -> response contract).
-- [ ] T026 [US1] Implement `POST /api/analyze` route with multipart parsing and Zod validation in `app/api/analyze/route.ts`.
-- [ ] T027 [US1] Connect page flow for submit and result rendering in `app/page.tsx` using `components/upload-form.tsx` and `components/analysis-result-card.tsx`.
+- [X] T019 [P] [US1] Implement screenshot upload and timeframe selector component in `components/upload-form.tsx`.
+- [X] T020 [P] [US1] Implement result presentation component in `components/analysis-result-card.tsx`.
+- [X] T021 [US1] Implement Ollama client wrapper in `lib/ollama/client.ts` for local model calls with configurable model fallback.
+- [X] T022 [US1] Implement model prompt/template and response extraction in `lib/ollama/prompts.ts` and `lib/analysis/interpreter.ts`.
+- [X] T023 [US1] Implement deterministic MA rule engine in `lib/analysis/ma-rules.ts` (authoritative bias logic).
+- [X] T024 [US1] Implement analysis trace builder in `lib/analysis/trace.ts`.
+- [X] T025 [US1] Implement orchestration pipeline in `lib/analysis/pipeline.ts` (interpreter -> rules -> response contract).
+- [X] T026 [US1] Implement `POST /api/analyze` route with multipart parsing and Zod validation in `app/api/analyze/route.ts`.
+- [X] T027 [US1] Connect page flow for submit and result rendering in `app/page.tsx` using `components/upload-form.tsx` and `components/analysis-result-card.tsx`.
 
 **Checkpoint**: US1 is independently functional as MVP.
 
@@ -84,11 +84,11 @@
 
 ### Implementation for User Story 2
 
-- [ ] T032 [US2] Enforce confidence gate (`<75 => NO_TRADE`) and sideways strictness in `lib/analysis/ma-rules.ts` and `lib/analysis/pipeline.ts`.
-- [ ] T033 [US2] Add unreadable/missing-MA handling with warning codes in `lib/analysis/interpreter.ts` and `lib/analysis/pipeline.ts`.
-- [ ] T034 [US2] Implement model-unavailable fallback handling and mapped API errors in `lib/ollama/client.ts` and `app/api/analyze/route.ts`.
-- [ ] T035 [US2] Add beginner-readable risk and educational warning copy in `components/analysis-result-card.tsx`.
-- [ ] T036 [US2] Implement accessibility improvements for upload + result views (keyboard flow, ARIA status, contrast-safe states) in `components/upload-form.tsx`, `components/analysis-result-card.tsx`, and `app/globals.css`.
+- [X] T032 [US2] Enforce confidence gate (`<75 => NO_TRADE`) and sideways strictness in `lib/analysis/ma-rules.ts` and `lib/analysis/pipeline.ts`.
+- [X] T033 [US2] Add unreadable/missing-MA handling with warning codes in `lib/analysis/interpreter.ts` and `lib/analysis/pipeline.ts`.
+- [X] T034 [US2] Implement model-unavailable fallback handling and mapped API errors in `lib/ollama/client.ts` and `app/api/analyze/route.ts`.
+- [X] T035 [US2] Add beginner-readable risk and educational warning copy in `components/analysis-result-card.tsx`.
+- [X] T036 [US2] Implement accessibility improvements for upload + result views (keyboard flow, ARIA status, contrast-safe states) in `components/upload-form.tsx`, `components/analysis-result-card.tsx`, and `app/globals.css`.
 
 **Checkpoint**: US2 produces conservative no-trade behavior with clear explanations and accessible UX.
 
@@ -109,11 +109,11 @@
 
 ### Implementation for User Story 3
 
-- [ ] T041 [US3] Persist analysis result and trace in `lib/db/history-repo.ts` from `lib/analysis/pipeline.ts`.
-- [ ] T042 [US3] Implement `GET /api/history` route in `app/api/history/route.ts`.
-- [ ] T043 [US3] Implement history list component in `components/history-list.tsx`.
-- [ ] T044 [US3] Integrate history panel into `app/page.tsx` with refresh after successful analysis.
-- [ ] T045 [US3] Implement rolling 30-day cleanup execution in `lib/db/history-repo.ts` and startup hook in `lib/bootstrap.ts`.
+- [X] T041 [US3] Persist analysis result and trace in `lib/db/history-repo.ts` from `lib/analysis/pipeline.ts`.
+- [X] T042 [US3] Implement `GET /api/history` route in `app/api/history/route.ts`.
+- [X] T043 [US3] Implement history list component in `components/history-list.tsx`.
+- [X] T044 [US3] Integrate history panel into `app/page.tsx` with refresh after successful analysis.
+- [X] T045 [US3] Implement rolling 30-day cleanup execution in `lib/db/history-repo.ts` and startup hook in `lib/bootstrap.ts`.
 
 **Checkpoint**: US3 works independently with local review and retention policy.
 

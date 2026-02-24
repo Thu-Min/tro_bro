@@ -6,8 +6,8 @@
 - npm 10+
 - Ollama running locally at `http://127.0.0.1:11434`
 - Models available locally:
-- Primary: `deepseek-r1`
-- Fallback: `qwen2.5vl:7b`
+- Primary: `qwen2.5vl:7b`
+- Fallback: `llava:7b`
 
 ## Setup
 
@@ -19,8 +19,8 @@ Create `.env.local`:
 
 ```bash
 OLLAMA_URL=http://127.0.0.1:11434
-OLLAMA_MODEL=deepseek-r1
-OLLAMA_FALLBACK_MODEL=qwen2.5vl:7b
+OLLAMA_MODEL=qwen2.5vl:7b
+OLLAMA_FALLBACK_MODEL=llava:7b
 DATABASE_URL=./data/trobro.db
 ```
 

@@ -9,7 +9,7 @@
 
 - **CL-001 Timeframes in v1**: Only `1m`, `5m`, and `15m` BTC chart timeframes are supported.
 - **CL-002 MA visibility requirement**: MA9 and MA21 lines must be visibly present in the screenshot; the system must not estimate MA lines from price context alone.
-- **CL-003 Confidence thresholds**: `Long` or `Short` is allowed only when confidence is `>= 0.75`; confidence below `0.75` must return `No Trade`.
+- **CL-003 Confidence thresholds**: `Long` or `Short` is allowed only when confidence is `>= 75` on a `0..100` scale; confidence below `75` must return `No Trade`.
 - **CL-004 Sideways strictness**: If MA9 and MA21 are overlapping/flat or structure is sideways/choppy, classification must default to `No Trade / Wait`.
 - **CL-005 Local history retention**: Session history is local-only and retained for 30 days on a rolling basis.
 - **CL-006 Beginner UX baseline**: Output language must be plain-English and include explicit warning language that this is educational coaching, not financial advice.
@@ -29,7 +29,7 @@ A beginner trader uploads a BTC chart screenshot and receives a clear Long, Shor
 1. **Given** a readable BTC chart screenshot where MA9 is above MA21 and continuation structure is present, **When** the user submits analysis, **Then** the system returns `Long` bias with triggered-rule explanation.
 2. **Given** a readable BTC chart screenshot where MA9 is below MA21 and continuation structure is present, **When** the user submits analysis, **Then** the system returns `Short` bias with triggered-rule explanation.
 3. **Given** a readable chart where MA9 and MA21 are flat, overlapping, or visually choppy, **When** the user submits analysis, **Then** the system returns `No Trade / Wait` and does not force Long or Short.
-4. **Given** a chart with confidence below `0.75`, **When** analysis completes, **Then** the system returns `No Trade` instead of `Long` or `Short`.
+4. **Given** a chart with confidence below `75`, **When** analysis completes, **Then** the system returns `No Trade` instead of `Long` or `Short`.
 
 ---
 
@@ -90,7 +90,7 @@ A practicing trader reviews recent local analysis sessions to compare consistenc
 - **FR-012**: System MUST provide keyboard-friendly upload interaction and clear visual contrast for core analysis views.
 - **FR-013**: System MUST scope v1 analysis to BTC chart screenshots only on `1m`, `5m`, and `15m` timeframes.
 - **FR-014**: System MUST expose a structured analysis trace suitable for debugging/review, including which MA rules were triggered.
-- **FR-015**: System MUST output `Long` or `Short` only when confidence is `>= 0.75`; otherwise it MUST output `No Trade`.
+- **FR-015**: System MUST output `Long` or `Short` only when confidence is `>= 75` on a `0..100` scale; otherwise it MUST output `No Trade`.
 - **FR-016**: System MUST treat sideways/overlap MA structure conservatively and default to `No Trade / Wait`.
 - **FR-017**: System MUST present beginner-readable language, avoid unexplained jargon, and include an explicit warning that content is educational coaching and not financial advice.
 
@@ -110,7 +110,7 @@ A practicing trader reviews recent local analysis sessions to compare consistenc
 - **SC-003**: p95 analysis response time is under 4 seconds on a typical local development machine with Ollama running.
 - **SC-004**: In usability checks, at least 80% of target users can correctly explain why a `No Trade` result was returned.
 - **SC-005**: The system returns `No Trade` (not forced Long/Short) for all analyses below the confidence threshold.
-- **SC-006**: 100% of analyses with confidence `< 0.75` return `No Trade`.
+- **SC-006**: 100% of analyses with confidence `< 75` return `No Trade`.
 - **SC-007**: 100% of analyses with missing MA overlays return `No Trade / Need Clear Chart`.
 
 ## Out of Scope

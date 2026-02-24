@@ -1,0 +1,23 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.badge-long {
+  @apply rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-800;
+}
+
+.badge-short {
+  @apply rounded-full bg-red-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-red-800;
+}
+
+.badge-neutral {
+  @apply rounded-full bg-slate-200 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-700;
+}

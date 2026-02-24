@@ -1,0 +1,12 @@
+{
+  "chartReadable": true,
+  "maVisible": true,
+  "maRelation": "MA9_ABOVE_MA21",
+  "structureSignal": "CONTINUATION",
+  "crossoverDetected": false,
+  "confidence": 86,
+  "symbol": "BTC",
+  "timeframe": "5m",
+  "warnings": [],
+  "setupSummary": "MA9 above MA21 with clean continuation."
+}
