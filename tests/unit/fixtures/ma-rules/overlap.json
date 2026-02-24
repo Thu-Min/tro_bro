@@ -1,0 +1,12 @@
+{
+  "chartReadable": true,
+  "maVisible": true,
+  "maRelation": "OVERLAP_OR_FLAT",
+  "structureSignal": "CHOPPY",
+  "crossoverDetected": false,
+  "confidence": 78,
+  "symbol": "BTC",
+  "timeframe": "5m",
+  "warnings": [],
+  "setupSummary": "Flat overlap structure."
+}
